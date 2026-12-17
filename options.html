@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>__MSG_optionsTitle__</title>
+  <style>
+    :root {
+      --ink-900: #0f1419;
+      --ink-800: #1c2733;
+      --paper: #ffffff;
+      --teal: #0d9488;
+      --text: #1c2733;
+      --text-2: #5b6b7b;
+      --line: #d9e1e8;
+      --r-sm: 9px;
+      --r-md: 12px;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--ink-900);
+      color: #fff;
+      padding: 24px;
+    }
+    .card {
+      max-width: 440px;
+      margin: 0 auto;
+      background: var(--ink-800);
+      border-radius: var(--r-md);
+      padding: 20px 24px;
+    }
+    h1 {
+      font-size: 16px;
+      margin: 0 0 16px;
+      color: var(--teal);
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+    .row label { color: #e8edf1; }
+    .row input[type="number"] {
+      width: 110px;
+      padding: 6px 8px;
+      border: 1px solid #3a4a5a;
+      border-radius: var(--r-sm);
+      background: var(--paper);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+    .hint {
+      font-size: 11px;
+      color: #8ea0b0;
+      margin: -6px 0 14px;
+    }
+    button {
+      width: 100%;
+      padding: 9px 0;
+      border: 0;
+      border-radius: var(--r-sm);
+      background: var(--teal);
+      color: #fff;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button:hover { opacity: 0.9; }
+    .toast {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #7bd0c6;
+      text-align: center;
+      visibility: hidden;
+    }
+    .toast.show { visibility: visible; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 data-i18n="optionsTitle">X 迷你时间线设置</h1>
+
+    <div class="row">
+      <label for="width" data-i18n="optWidth">窗口宽度 (px)</label>
+      <input type="number" id="width" min="360" max="800" step="10">
+    </div>
+    <div class="hint" data-i18n="optWidthHint">建议 ≥ 360，太窄会触发 x.com 移动端布局。</div>
+
+    <div class="row">
+      <label for="height" data-i18n="optHeight">窗口高度 (px)</label>
+      <input type="number" id="height" min="480" max="900" step="10">
+    </div>
+    <div class="hint" data-i18n="optHeightHint">建议 ≥ 480，保证滚动列表可视区。</div>
+
+    <button id="save" data-i18n="btnSave">保存</button>
+    <div class="toast" id="toast" data-i18n="toastSaved">已保存</div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

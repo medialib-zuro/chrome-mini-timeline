@@ -1,0 +1,15 @@
+{
+  "appName": { "message": "X 迷你时间线" },
+  "appDescription": { "message": "打开 x.com 并以最小窗口仅显示推文列表" },
+  "cmdOpenMini": { "message": "打开 X 迷你窗口" },
+  "backToHomeTitle": { "message": "返回主页" },
+  "optionsTitle": { "message": "X 迷你时间线设置" },
+  "optWidth": { "message": "窗口宽度 (px)" },
+  "optWidthHint": { "message": "建议 ≥ 360，太窄会触发 x.com 移动端布局。" },
+  "optHeight": { "message": "窗口高度 (px)" },
+  "optHeightHint": { "message": "建议 ≥ 480，保证滚动列表可视区。" },
+  "btnSave": { "message": "保存" },
+  "toastSaved": { "message": "已保存" },
+  "menuOpenMini": { "message": "打开 X 迷你窗口" },
+  "menuSettings": { "message": "设置..." }
+}
