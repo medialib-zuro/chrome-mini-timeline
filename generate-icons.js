@@ -24,34 +24,24 @@ function chunk(type, data) {
     return Buffer.concat([len, body, crcBuf]);
 }
 
-// Check whether a point lies inside the rounded rectangle
-function inRoundedRect(x, y, half, r) {
-    const dx = Math.abs(x);
-    const dy = Math.abs(y);
-    if (dx > half || dy > half) return false;
-    if (dx <= half - r || dy <= half - r) return true;
-    const cx = dx - (half - r);
-    const cy = dy - (half - r);
+// Check whether a point lies inside a rounded box centered at the origin
+function inRoundedBox(x, y, halfW, halfH, r) {
+    const ax = Math.abs(x);
+    const ay = Math.abs(y);
+    if (ax > halfW || ay > halfH) return false;
+    if (ax <= halfW - r || ay <= halfH - r) return true;
+    const cx = ax - (halfW - r);
+    const cy = ay - (halfH - r);
     return cx * cx + cy * cy <= r * r;
-}
-
-// Check whether a point lies inside one of the "X" bars
-function inDiagBar(x, y, half, barHalf) {
-    // Bar 1: y = x
-    const d1 = Math.abs(x - y) / Math.SQRT2;
-    // Bar 2: y = -x
-    const d2 = Math.abs(x + y) / Math.SQRT2;
-    if (d1 <= barHalf || d2 <= barHalf) return true;
-    // Rounded corners at the intersection center
-    if (Math.abs(x) <= barHalf && Math.abs(y) <= barHalf) return true;
-    return false;
 }
 
 function drawIcon(size) {
     const center = size / 2;
-    const half = size * 0.5;
-    const cornerR = size * 0.16;
-    const barHalf = size * 0.14;
+    const bgHalf = size * 0.44;
+    const cornerR = size * 0.2;
+    const barHalfW = size * 0.2;
+    const barHalfT = size * 0.0425;
+    const barYs = [-0.12, 0, 0.12].map((f) => f * size);
 
     const raw = Buffer.alloc(size * (1 + size * 4));
     for (let y = 0; y < size; y++) {
@@ -67,25 +57,25 @@ function drawIcon(size) {
                 for (let sx = -1; sx <= 1; sx++) {
                     const qx = px + sx / 3;
                     const qy = py + sy / 3;
-                    if (!inRoundedRect(qx, qy, half, cornerR)) continue;
+                    if (!inRoundedBox(qx, qy, bgHalf, bgHalf, cornerR)) continue;
                     covered++;
-                    if (inDiagBar(qx, qy, half, barHalf)) continue;
+                    if (barYs.some((yc) => inRoundedBox(qx, qy - yc, barHalfW, barHalfT, barHalfT))) continue;
                     bg++;
                 }
             }
             if (covered === 0) continue;
 
-            // Dark teal background (#0d9488) + white "X"
+            // White timeline bars on a teal rounded square (#0d9488)
             const xRatio = (covered - bg) / covered;
-            const cr = (255 * xRatio + 13 * (1 - xRatio)) / 1;
-            const cg = (255 * xRatio + 148 * (1 - xRatio)) / 1;
-            const cb = (255 * xRatio + 136 * (1 - xRatio)) / 1;
+            const cr = Math.round(255 * xRatio + 13 * (1 - xRatio));
+            const cg = Math.round(255 * xRatio + 148 * (1 - xRatio));
+            const cb = Math.round(255 * xRatio + 136 * (1 - xRatio));
             const alpha = Math.round((covered / 9) * 255);
 
             const off = y * (1 + size * 4) + 1 + x * 4;
-            raw[off] = Math.round(cr);
-            raw[off + 1] = Math.round(cg);
-            raw[off + 2] = Math.round(cb);
+            raw[off] = cr;
+            raw[off + 1] = cg;
+            raw[off + 2] = cb;
             raw[off + 3] = alpha;
         }
     }

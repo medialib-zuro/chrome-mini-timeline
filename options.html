@@ -56,6 +56,15 @@
       font-family: var(--mono);
       font-size: 13px;
     }
+    .row select {
+      width: 140px;
+      padding: 6px 8px;
+      border: 1px solid #3a4a5a;
+      border-radius: var(--r-sm);
+      background: var(--paper);
+      color: var(--text);
+      font-size: 13px;
+    }
     .hint {
       font-size: 11px;
       color: #8ea0b0;
@@ -84,7 +93,7 @@
 </head>
 <body>
   <div class="card">
-    <h1 data-i18n="optionsTitle">X 迷你时间线设置</h1>
+    <h1 data-i18n="optionsTitle">迷你时间线设置</h1>
 
     <div class="row">
       <label for="width" data-i18n="optWidth">窗口宽度 (px)</label>
@@ -98,9 +107,16 @@
     </div>
     <div class="hint" data-i18n="optHeightHint">建议 ≥ 480，保证滚动列表可视区。</div>
 
+    <div class="row">
+      <label for="defaultSite" data-i18n="optDefaultSite">默认打开站点</label>
+      <select id="defaultSite"></select>
+    </div>
+    <div class="hint" data-i18n="optDefaultSiteHint">点击工具栏图标时打开的站点。</div>
+
     <button id="save" data-i18n="btnSave">保存</button>
     <div class="toast" id="toast" data-i18n="toastSaved">已保存</div>
   </div>
+  <script src="sites.js"></script>
   <script src="options.js"></script>
 </body>
 </html>

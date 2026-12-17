@@ -1,15 +1,17 @@
 {
-  "appName": { "message": "X Mini Timeline" },
-  "appDescription": { "message": "Open x.com in a minimal window showing only the tweet list" },
-  "cmdOpenMini": { "message": "Open X mini window" },
+  "appName": { "message": "Mini Timeline" },
+  "appDescription": { "message": "Open your favorite feed sites (X, Hacker News, Reddit, and more) in a compact mini window to glance at the latest updates anytime." },
+  "cmdOpenMini": { "message": "Open mini timeline window" },
   "backToHomeTitle": { "message": "Back to home" },
-  "optionsTitle": { "message": "X Mini Timeline Settings" },
+  "optionsTitle": { "message": "Mini Timeline Settings" },
   "optWidth": { "message": "Window width (px)" },
   "optWidthHint": { "message": "Use \u2265 360; narrower triggers x.com mobile layout." },
   "optHeight": { "message": "Window height (px)" },
   "optHeightHint": { "message": "Use \u2265 480 for a comfortable scroll area." },
+  "optDefaultSite": { "message": "Default site" },
+  "optDefaultSiteHint": { "message": "Site opened when the toolbar icon is clicked." },
   "btnSave": { "message": "Save" },
   "toastSaved": { "message": "Saved" },
-  "menuOpenMini": { "message": "Open X mini window" },
+  "menuOpenMini": { "message": "Open mini window" },
   "menuSettings": { "message": "Settings..." }
 }

@@ -16,8 +16,8 @@ function New-Icon([int]$size, [string]$outPath) {
     $g.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
     $g.Clear([System.Drawing.Color]::Transparent)
 
-    $bg = [System.Drawing.Color]::FromArgb(255, 15, 20, 25)
-    $fg = [System.Drawing.Color]::FromArgb(255, 13, 148, 136)
+    $bg = [System.Drawing.Color]::FromArgb(255, 13, 148, 136)
+    $fg = [System.Drawing.Color]::FromArgb(255, 255, 255, 255)
 
     $shape = New-Object System.Drawing.Drawing2D.GraphicsPath
     $margin = [float]($size * 0.06)
@@ -27,13 +27,15 @@ function New-Icon([int]$size, [string]$outPath) {
     $brush = New-Object System.Drawing.SolidBrush($bg)
     $g.FillPath($brush, $shape)
 
-    $pen = New-Object System.Drawing.Pen($fg, [float]($size * 0.15))
+    $pen = New-Object System.Drawing.Pen($fg, [float]($size * 0.085))
     $pen.StartCap = [System.Drawing.Drawing2D.LineCap]::Round
     $pen.EndCap = [System.Drawing.Drawing2D.LineCap]::Round
 
     $m = [float]($size * 0.30)
-    $g.DrawLine($pen, $m, $m, $size - $m, $size - $m)
-    $g.DrawLine($pen, $size - $m, $m, $m, $size - $m)
+    foreach ($y in @(0.38, 0.50, 0.62)) {
+        $cy = [float]($y * $size)
+        $g.DrawLine($pen, $m, $cy, $size - $m, $cy)
+    }
 
     $pen.Dispose()
     $brush.Dispose()

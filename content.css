@@ -1,34 +1,25 @@
-/* 迷你窗口精简界面：仅保留推文主时间线 */
-
 html.x-mini-mode {
     scrollbar-width: thin;
 }
 
-/* 隐藏左侧导航栏（logo + 导航链接） */
 html.x-mini-mode header[role="banner"],
 html.x-mini-mode [role="banner"] {
     display: none !important;
 }
 
-/* 保留原生 app-bar-back 返回箭头（推文详情页使用） */
-
-/* 隐藏右侧栏（趋势 / 搜索 / 谁在关注等） */
 html.x-mini-mode [data-testid="sidebarColumn"] {
     display: none !important;
 }
 
-/* 隐藏底部移动端导航栏 */
 html.x-mini-mode [aria-label="Bottom"],
 html.x-mini-mode [data-testid="Bottom"] {
     display: none !important;
 }
 
-/* 隐藏消息抽屉（右下角浮动） */
 html.x-mini-mode [data-testid="DMDrawer"] {
     display: none !important;
 }
 
-/* 让主内容区域撑满整个窗口 */
 html.x-mini-mode main {
     width: 100% !important;
     max-width: none !important;
@@ -39,19 +30,16 @@ html.x-mini-mode [data-testid="primaryColumn"] {
     max-width: none !important;
 }
 
-/* 时间线内容整体贴边 */
 html.x-mini-mode [data-testid="primaryColumn"] > div {
     border-left: 0 !important;
     border-right: 0 !important;
 }
 
-/* 收窄复选框/首条推文顶部留白 */
 html.x-mini-mode [data-testid="tweet"] {
     scroll-margin-top: 8px;
 }
 
-/* 悬浮返回主页按钮：圆形图标，半透明 */
-html.x-mini-mode #x-mini-home-btn {
+#x-mini-home-btn {
     position: fixed;
     right: 12px;
     top: calc(100% * 9 / 10);
@@ -70,18 +58,24 @@ html.x-mini-mode #x-mini-home-btn {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
     backdrop-filter: blur(6px);
-    cursor: pointer;
+    cursor: move;
+    touch-action: none;
+    user-select: none;
     opacity: 0.75;
     transition: opacity 0.15s ease, background 0.15s ease;
 }
-html.x-mini-mode #x-mini-home-btn.show {
+#x-mini-home-btn.show {
     display: flex;
 }
-html.x-mini-mode #x-mini-home-btn svg {
+#x-mini-home-btn.dragging {
+    opacity: 1;
+    background: rgba(13, 148, 136, 0.65);
+}
+#x-mini-home-btn svg {
     width: 18px;
     height: 18px;
 }
-html.x-mini-mode #x-mini-home-btn:hover {
+#x-mini-home-btn:hover {
     opacity: 1;
     background: rgba(13, 148, 136, 0.65);
 }

@@ -1,9 +1,14 @@
 'use strict';
 
-const X_HOME = 'https://x.com/home';
-const DEFAULTS = { width: 400, height: 680 };
+importScripts('sites.js');
+
+const DEFAULT_SITE_ID = 'x';
+const getSiteById = (id) => SITES.find((s) => s.id === id) || SITES[0];
+
+const DEFAULTS = { width: 400, height: 680, defaultSite: DEFAULT_SITE_ID };
 const MINI_ID_KEY = 'miniWindowId';
 const MENU_OPEN_MINI = 'menu-open-mini';
+const MENU_SITE_PREFIX = 'menu-site:';
 const MENU_SETTINGS = 'menu-settings';
 
 let miniWindowId = null;
@@ -27,24 +32,28 @@ function clearStoredId() {
     chrome.storage.local.remove(MINI_ID_KEY);
 }
 
-function openMiniWindow() {
+function openMiniWindow(url) {
     if (pending) return;
     pending = true;
 
     getSettings(function (settings) {
         resolveExisting(function (winId) {
             if (winId !== null) {
-                chrome.windows.get(winId, function (win) {
+                chrome.windows.get(winId, { populate: true }, function (win) {
                     if (!chrome.runtime.lastError && win) {
+                        const tab = (win.tabs || [])[0];
+                        if (url && tab && tab.url !== url) {
+                            chrome.tabs.update(tab.id, { url: url });
+                        }
                         chrome.windows.update(winId, { focused: true });
                         pending = false;
                         return;
                     }
                     miniWindowId = null;
-                    createMini(settings);
+                    createMini(settings, url);
                 });
             } else {
-                createMini(settings);
+                createMini(settings, url);
             }
         });
     });
@@ -76,7 +85,7 @@ function findExistingMini(cb) {
             const tabs = win.tabs || [];
             for (let j = 0; j < tabs.length; j++) {
                 const url = tabs[j].url || '';
-                if (url.startsWith('https://x.com/') || url.startsWith('https://twitter.com/')) {
+                if (SITES.some((s) => s.matchPrefixes.some((p) => url.startsWith(p)))) {
                     miniWindowId = win.id;
                     writeStoredId(win.id);
                     cb(win.id);
@@ -98,10 +107,10 @@ function createWindowCallback(win) {
     writeStoredId(win.id);
 }
 
-function createMini(settings) {
+function createMini(settings, url) {
     chrome.windows.create(
         {
-            url: X_HOME,
+            url: url,
             type: 'popup',
             width: settings.width,
             height: settings.height,
@@ -112,7 +121,9 @@ function createMini(settings) {
 }
 
 chrome.action.onClicked.addListener(function () {
-    openMiniWindow();
+    getSettings(function (settings) {
+        openMiniWindow(getSiteById(settings.defaultSite || DEFAULT_SITE_ID).url);
+    });
 });
 
 function createMenus() {
@@ -121,6 +132,14 @@ function createMenus() {
             id: MENU_OPEN_MINI,
             title: chrome.i18n.getMessage('menuOpenMini'),
             contexts: ['action']
+        });
+        SITES.forEach(function (site) {
+            chrome.contextMenus.create({
+                id: MENU_SITE_PREFIX + site.id,
+                title: site.name,
+                parentId: MENU_OPEN_MINI,
+                contexts: ['action']
+            });
         });
         chrome.contextMenus.create({
             id: MENU_SETTINGS,
@@ -131,11 +150,16 @@ function createMenus() {
 }
 
 chrome.runtime.onInstalled.addListener(createMenus);
+createMenus();
 
 chrome.contextMenus.onClicked.addListener(function (info) {
-    if (info.menuItemId === MENU_OPEN_MINI) {
-        openMiniWindow();
-    } else if (info.menuItemId === MENU_SETTINGS) {
+    const id = String(info.menuItemId);
+    if (id.indexOf(MENU_SITE_PREFIX) === 0) {
+        const site = getSiteById(id.slice(MENU_SITE_PREFIX.length));
+        if (site) openMiniWindow(site.url);
+        return;
+    }
+    if (info.menuItemId === MENU_SETTINGS) {
         chrome.runtime.openOptionsPage();
     }
 });

@@ -5,7 +5,16 @@
   "version": "1.0.0",
   "description": "__MSG_appDescription__",
   "permissions": ["windows", "storage", "contextMenus"],
-  "host_permissions": ["https://x.com/*", "https://twitter.com/*"],
+  "host_permissions": [
+    "https://x.com/*",
+    "https://twitter.com/*",
+    "https://news.ycombinator.com/*",
+    "https://www.reddit.com/*",
+    "https://old.reddit.com/*",
+    "https://m.reddit.com/*",
+    "https://www.producthunt.com/*",
+    "https://bsky.app/*"
+  ],
   "background": {
     "service_worker": "background.js"
   },
@@ -15,9 +24,18 @@
   "options_page": "options.html",
   "content_scripts": [
     {
-      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*",
+        "https://news.ycombinator.com/*",
+        "https://www.reddit.com/*",
+        "https://old.reddit.com/*",
+        "https://m.reddit.com/*",
+        "https://www.producthunt.com/*",
+        "https://bsky.app/*"
+      ],
       "css": ["content.css"],
-      "js": ["content.js"],
+      "js": ["sites.js", "content.js"],
       "run_at": "document_start"
     }
   ],
