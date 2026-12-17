@@ -51,7 +51,7 @@ if (-not (Test-Path $outDir)) {
     New-Item -ItemType Directory -Path $outDir | Out-Null
 }
 
-foreach ($size in @(16, 48, 128)) {
+foreach ($size in @(16, 32, 48, 128)) {
     $file = Join-Path $outDir ("icon{0}.png" -f $size)
     New-Icon $size $file
     Write-Host "generated $file"

@@ -95,7 +95,7 @@ if (!fs.existsSync(outDir)) {
     fs.mkdirSync(outDir, { recursive: true });
 }
 
-[16, 48, 128].forEach((size) => {
+[16, 32, 48, 128].forEach((size) => {
     const file = path.join(outDir, `icon${size}.png`);
     fs.writeFileSync(file, drawIcon(size));
     console.log(`generated ${file}`);

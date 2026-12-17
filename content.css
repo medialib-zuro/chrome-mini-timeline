@@ -39,13 +39,46 @@ html.x-mini-mode [data-testid="tweet"] {
     scroll-margin-top: 8px;
 }
 
-#x-mini-home-btn {
+#x-mini-nav {
     position: fixed;
     right: 12px;
     top: calc(100% * 9 / 10);
     transform: translateY(-50%);
     z-index: 9999;
     display: none;
+    grid-template-columns: repeat(3, 36px);
+    grid-template-rows: repeat(3, 36px);
+    gap: 4px;
+    pointer-events: none;
+    cursor: move;
+    touch-action: none;
+    user-select: none;
+}
+#x-mini-nav.show-nav {
+    display: grid;
+}
+#x-mini-top-btn {
+    grid-row: 1;
+    grid-column: 2;
+}
+#x-mini-back-btn {
+    grid-row: 2;
+    grid-column: 1;
+}
+#x-mini-home-btn {
+    grid-row: 2;
+    grid-column: 2;
+}
+#x-mini-fwd-btn {
+    grid-row: 2;
+    grid-column: 3;
+}
+#x-mini-refresh-btn {
+    grid-row: 3;
+    grid-column: 2;
+}
+.x-mini-nav-btn {
+    display: flex;
     align-items: center;
     justify-content: center;
     width: 36px;
@@ -58,24 +91,39 @@ html.x-mini-mode [data-testid="tweet"] {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
     backdrop-filter: blur(6px);
-    cursor: move;
-    touch-action: none;
-    user-select: none;
+    pointer-events: auto;
+    cursor: pointer;
     opacity: 0.75;
     transition: opacity 0.15s ease, background 0.15s ease;
 }
-#x-mini-home-btn.show {
-    display: flex;
+.x-mini-nav-btn.side {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease, visibility 0.15s ease;
 }
-#x-mini-home-btn.dragging {
+#x-mini-nav:hover .x-mini-nav-btn.side,
+#x-mini-nav.group-hover .x-mini-nav-btn.side {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+}
+#x-mini-nav.dragging .x-mini-nav-btn {
     opacity: 1;
     background: rgba(13, 148, 136, 0.65);
 }
-#x-mini-home-btn svg {
+.x-mini-nav-btn:hover {
+    opacity: 1;
+    background: rgba(13, 148, 136, 0.65);
+}
+.x-mini-nav-btn.disabled {
+    cursor: default;
+}
+.x-mini-nav-btn.disabled:hover {
+    opacity: 0.75;
+    background: rgba(13, 148, 136, 0.42);
+}
+.x-mini-nav-btn svg {
     width: 18px;
     height: 18px;
-}
-#x-mini-home-btn:hover {
-    opacity: 1;
-    background: rgba(13, 148, 136, 0.65);
 }
